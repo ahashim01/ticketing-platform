@@ -5,14 +5,22 @@ from app.schemas import ReservationCreate
 
 router = APIRouter()
 
+strategy = "row_lock"
+
 
 @router.post("/reservations", status_code=201)
 def create_reservation(payload: ReservationCreate):
     with get_connection() as conn:
-        row = conn.execute(
-            "SELECT available FROM ticket_types WHERE id = %s",
-            (payload.ticket_type_id,),
-        ).fetchone()
+        if strategy == "row_lock":
+            row = conn.execute(
+                "SELECT available FROM ticket_types WHERE id = %s FOR UPDATE",
+                (payload.ticket_type_id,),
+            ).fetchone()
+        else:
+            row = conn.execute(
+                "SELECT available FROM ticket_types WHERE id = %s",
+                (payload.ticket_type_id,),
+            ).fetchone()
         if row is None:
             raise HTTPException(status_code=404, detail="Ticket type not found")
         if row[0] < payload.quantity:
