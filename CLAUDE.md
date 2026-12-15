@@ -16,5 +16,5 @@ services split only on measured evidence.
 - Work on a branch. Never push to `main`. Never deploy.
 - Do not modify or delete existing tests without explicit approval.
 - No real secrets; local/test values only.
-- If a task touches the current learning stage's core topic, stop and ask: it may be
-  Learning mode (see `AI_WORKFLOW.md` §1).
+- Follow the Hub’s active Day and the trial rules in `AI_WORKFLOW.md` §1. Give the learner the first prediction or specification and reserve selected hands-on practice. Begin delegated implementation only after the learner approves the scope and acceptance checks.
+- Get explicit learner approval before creating a commit or merging.
