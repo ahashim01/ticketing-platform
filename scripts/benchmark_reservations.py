@@ -17,9 +17,10 @@ from statistics import median
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 
-from app.routes import reservations
 from test_conditional_update import inventory_state
 from test_overselling import seed_inventory, send_batch
+
+from app.routes import reservations
 
 ROUNDS = 20
 BUYERS = 200
