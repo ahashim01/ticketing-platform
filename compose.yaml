@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_USER: ticketing
+      POSTGRES_PASSWORD: "${PGPASSWORD:?Set PGPASSWORD in .env}"
+      POSTGRES_DB: ticketing
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
