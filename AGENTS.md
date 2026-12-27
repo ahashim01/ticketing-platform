@@ -30,3 +30,5 @@ This is the Engineering Mastery learning capstone. Read [AI_WORKFLOW.md](AI_WORK
 - Use high reasoning effort for complex concurrency, security review, or major
   design decisions and medium for routine work where the client offers it. Keep
   file and network access scoped to the task and use approved local test environments.
+- The learner is the only git author and committer. Never name an AI tool in commit
+  messages, authors, co-author lines, branch names or PR text.
